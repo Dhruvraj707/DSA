@@ -496,6 +496,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0619-biggest-single-number](https://github.com/Dhruvraj707/DSA/tree/master/0619-biggest-single-number) |
 | [0620-not-boring-movies](https://github.com/Dhruvraj707/DSA/tree/master/0620-not-boring-movies) |
 | [1068-product-sales-analysis-i](https://github.com/Dhruvraj707/DSA/tree/master/1068-product-sales-analysis-i) |
+| [1070-product-sales-analysis-iii](https://github.com/Dhruvraj707/DSA/tree/master/1070-product-sales-analysis-iii) |
 | [1148-article-views-i](https://github.com/Dhruvraj707/DSA/tree/master/1148-article-views-i) |
 | [1174-immediate-food-delivery-ii](https://github.com/Dhruvraj707/DSA/tree/master/1174-immediate-food-delivery-ii) |
 | [1193-monthly-transactions-i](https://github.com/Dhruvraj707/DSA/tree/master/1193-monthly-transactions-i) |
