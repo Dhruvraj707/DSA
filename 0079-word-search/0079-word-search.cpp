@@ -1,36 +1,54 @@
 class Solution {
+    bool dfs(vector<vector<char>>& board, int row, int col, int wordIdx, string& word) {
+        int rows = board.size();
+        int cols = board[0].size();
+
+        // Out of bounds
+        if (row < 0 || row >= rows || col < 0 || col >= cols) {
+            return false;
+        }
+
+        // Already used
+        if (!board[row][col]) {
+            return false;
+        }
+
+        if (board[row][col] != word[wordIdx]) {
+            return false;
+        }
+
+        char savedValue = board[row][col];
+        board[row][col] = '\0';
+
+        if (wordIdx >= word.size() - 1) {
+            return true;
+        }
+
+        bool up = dfs(board, row - 1, col, wordIdx + 1, word);
+        bool down = dfs(board, row + 1, col, wordIdx + 1, word);
+        bool left = dfs(board, row, col - 1, wordIdx + 1, word);
+        bool right = dfs(board, row, col + 1, wordIdx + 1, word);
+
+        board[row][col] = savedValue;
+
+        return up || down || left || right;
+    }
+
 public:
     bool exist(vector<vector<char>>& board, string word) {
-        int m = board.size();
-        int n = board[0].size();
-        
-        function<bool(int, int, int)> backtrack = [&](int i, int j, int k) {
-            if (k == word.length()) {
-                return true;
-            }
-            if (i < 0 || i >= m || j < 0 || j >= n || board[i][j] != word[k]) {
-                return false;
-            }
-            
-            char temp = board[i][j];
-            board[i][j] = '\0';
-            
-            if (backtrack(i + 1, j, k + 1) || backtrack(i - 1, j, k + 1) || 
-                backtrack(i, j + 1, k + 1) || backtrack(i, j - 1, k + 1)) {
-                return true;
-            }
-            
-            board[i][j] = temp; 
-            return false;
-        };
-        
-        for (int i = 0; i < m; ++i) {
-            for (int j = 0; j < n; ++j) {
-                if (backtrack(i, j, 0)) {
+        int rows = board.size();
+        int cols = board[0].size();
+
+        for (int i = 0; i < board.size(); ++i) {
+            vector<char>& row = board[i];
+
+            for (int j = 0; j < row.size(); ++j) {
+                if (dfs(board, i, j, 0, word)) {
                     return true;
                 }
             }
         }
+
         return false;
     }
 };
